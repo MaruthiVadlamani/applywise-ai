@@ -1,4 +1,8 @@
 from fastapi import FastAPI
+from app.models import User
+from app.db.database import Base, engine
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="ApplyWise AI API",
@@ -8,13 +12,9 @@ app = FastAPI(
 
 @app.get("/")
 def root():
-    return {
-        "message": "Welcome to ApplyWise AI 🚀"
-    }
+    return {"message": "Welcome to ApplyWise AI 🚀"}
 
 
 @app.get("/health")
-def health_check():
-    return {
-        "status": "healthy"
-    }
+def health():
+    return {"status": "healthy"}
