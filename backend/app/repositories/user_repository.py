@@ -23,3 +23,11 @@ class UserRepository:
     @staticmethod
     def get_all(db: Session):
         return db.query(User).all()
+
+    @staticmethod
+    def get_by_email(db: Session, email: str):
+        return db.query(User).filter(User.email == email).first()
+
+    @staticmethod
+    def get_by_clerk_id(db: Session, clerk_id: str):
+        return db.query(User).filter(User.clerk_id == clerk_id).first()
