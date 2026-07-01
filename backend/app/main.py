@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 
+from app.api.v1.routes.job_description_routes import router as job_description_router
 from app.api.v1.routes.resume_routes import router as resume_router
 from app.api.v1.routes.user_routes import router as user_router
 from app.db.database import Base, engine
-from app.models import Resume, User
+from app.models import JobDescription, Resume, User
 
 Base.metadata.create_all(bind=engine)
 
@@ -14,6 +15,7 @@ app = FastAPI(
 
 app.include_router(user_router, prefix="/api/v1")
 app.include_router(resume_router, prefix="/api/v1")
+app.include_router(job_description_router, prefix="/api/v1")
 
 
 @app.get("/")
