@@ -2,10 +2,11 @@ import os
 import shutil
 from uuid import uuid4
 
-from fastapi import UploadFile
+from fastapi import HTTPException, UploadFile, status
 from pypdf import PdfReader
 
 from app.models.resume import Resume
+from app.repositories.resume_repository import ResumeRepository
 
 
 UPLOAD_DIR = "uploads/resumes"
@@ -27,8 +28,13 @@ class ResumeService:
 
     @staticmethod
     def save_resume(db, user_id: int, file: UploadFile):
-        file_extension = file.filename.split(".")[-1].lower()
+        if not file.filename.lower().endswith(".pdf"):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Only PDF resumes are supported right now."
+            )
 
+        file_extension = file.filename.split(".")[-1].lower()
         unique_file_name = f"{uuid4()}.{file_extension}"
         file_path = os.path.join(UPLOAD_DIR, unique_file_name)
 
@@ -44,8 +50,35 @@ class ResumeService:
             extracted_text=extracted_text
         )
 
-        db.add(resume)
-        db.commit()
-        db.refresh(resume)
+        return ResumeRepository.create(db, resume)
+
+    @staticmethod
+    def get_user_resumes(db, user_id: int):
+        return ResumeRepository.get_all_by_user(db, user_id)
+
+    @staticmethod
+    def get_resume_by_id(db, resume_id: int):
+        resume = ResumeRepository.get_by_id(db, resume_id)
+
+        if not resume:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Resume not found."
+            )
 
         return resume
+
+    @staticmethod
+    def delete_resume(db, resume_id: int):
+        resume = ResumeRepository.get_by_id(db, resume_id)
+
+        if not resume:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Resume not found."
+            )
+
+        if os.path.exists(resume.file_path):
+            os.remove(resume.file_path)
+
+        return ResumeRepository.delete(db, resume)
