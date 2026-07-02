@@ -19,3 +19,17 @@ class AnalysisRepository:
             .filter(Analysis.user_id == user_id)
             .all()
         )
+
+    @staticmethod
+    def get_by_id(db: Session, analysis_id: int):
+        return (
+            db.query(Analysis)
+            .filter(Analysis.id == analysis_id)
+            .first()
+        )
+
+    @staticmethod
+    def delete(db: Session, analysis: Analysis):
+        db.delete(analysis)
+        db.commit()
+        return analysis

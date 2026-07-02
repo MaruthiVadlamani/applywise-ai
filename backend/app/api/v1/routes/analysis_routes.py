@@ -26,3 +26,19 @@ def get_user_analyses(
     db: Session = Depends(get_db)
 ):
     return AnalysisService.get_user_analyses(db, user_id)
+
+
+@router.get("/{analysis_id}", response_model=AnalysisResponse)
+def get_analysis(
+    analysis_id: int,
+    db: Session = Depends(get_db)
+):
+    return AnalysisService.get_analysis_by_id(db, analysis_id)
+
+
+@router.delete("/{analysis_id}", response_model=AnalysisResponse)
+def delete_analysis(
+    analysis_id: int,
+    db: Session = Depends(get_db)
+):
+    return AnalysisService.delete_analysis(db, analysis_id)
