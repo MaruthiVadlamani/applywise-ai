@@ -28,3 +28,17 @@ class JobDescriptionRepository:
             .filter(JobDescription.user_id == user_id)
             .all()
         )
+
+    @staticmethod
+    def get_by_id(db: Session, job_description_id: int):
+        return (
+            db.query(JobDescription)
+            .filter(JobDescription.id == job_description_id)
+            .first()
+        )
+
+    @staticmethod
+    def delete(db: Session, job_description: JobDescription):
+        db.delete(job_description)
+        db.commit()
+        return job_description

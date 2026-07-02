@@ -29,3 +29,19 @@ def get_job_descriptions_by_user(
     db: Session = Depends(get_db)
 ):
     return JobDescriptionService.get_job_descriptions_by_user(db, user_id)
+
+
+@router.get("/{job_description_id}", response_model=JobDescriptionResponse)
+def get_job_description(
+    job_description_id: int,
+    db: Session = Depends(get_db)
+):
+    return JobDescriptionService.get_job_description_by_id(db, job_description_id)
+
+
+@router.delete("/{job_description_id}", response_model=JobDescriptionResponse)
+def delete_job_description(
+    job_description_id: int,
+    db: Session = Depends(get_db)
+):
+    return JobDescriptionService.delete_job_description(db, job_description_id)
