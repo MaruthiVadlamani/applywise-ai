@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.models.analysis import Analysis
 from app.models.job_description import JobDescription
 from app.models.resume import Resume
+from app.models.saved_job import SavedJob
 
 
 class DashboardService:
@@ -18,6 +19,12 @@ class DashboardService:
         total_job_descriptions = (
             db.query(JobDescription)
             .filter(JobDescription.user_id == user_id)
+            .count()
+        )
+
+        total_saved_jobs = (
+            db.query(SavedJob)
+            .filter(SavedJob.user_id == user_id)
             .count()
         )
 
@@ -40,6 +47,7 @@ class DashboardService:
             "total_resumes": total_resumes,
             "total_job_descriptions": total_job_descriptions,
             "total_analyses": total_analyses,
+            "total_saved_jobs": total_saved_jobs,
             "average_match_score": round(average_match_score, 2),
             "average_ats_score": round(average_ats_score, 2),
         }
