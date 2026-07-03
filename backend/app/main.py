@@ -9,6 +9,7 @@ from app.api.v1.routes.saved_job_routes import router as saved_job_router
 from app.api.v1.routes.user_routes import router as user_router
 from app.db.database import Base, engine
 from app.models import Analysis, JobDescription, Resume, SavedJob, User
+from app.api.v1.routes.auth_routes import router as auth_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -34,6 +35,7 @@ app.include_router(job_description_router, prefix="/api/v1")
 app.include_router(analysis_router, prefix="/api/v1")
 app.include_router(dashboard_router, prefix="/api/v1")
 app.include_router(saved_job_router, prefix="/api/v1")
+app.include_router(auth_router, prefix="/api/v1")
 
 
 @app.get("/")

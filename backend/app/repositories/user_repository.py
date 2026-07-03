@@ -1,17 +1,21 @@
 from sqlalchemy.orm import Session
 
 from app.models.user import User
-from app.schemas.user import UserCreate
 
 
 class UserRepository:
 
     @staticmethod
-    def create(db: Session, user: UserCreate):
+    def create(
+        db: Session,
+        full_name: str,
+        email: str,
+        hashed_password: str,
+    ):
         db_user = User(
-            clerk_id=user.clerk_id,
-            email=user.email,
-            full_name=user.full_name,
+            full_name=full_name,
+            email=email,
+            hashed_password=hashed_password,
         )
 
         db.add(db_user)
@@ -29,5 +33,5 @@ class UserRepository:
         return db.query(User).filter(User.email == email).first()
 
     @staticmethod
-    def get_by_clerk_id(db: Session, clerk_id: str):
-        return db.query(User).filter(User.clerk_id == clerk_id).first()
+    def get_by_id(db: Session, user_id: int):
+        return db.query(User).filter(User.id == user_id).first()
