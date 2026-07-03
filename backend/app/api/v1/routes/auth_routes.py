@@ -2,7 +2,12 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.db.database import SessionLocal
-from app.schemas.auth import AuthUserResponse, RegisterRequest
+from app.schemas.auth import (
+    AuthUserResponse,
+    LoginRequest,
+    LoginResponse,
+    RegisterRequest,
+)
 from app.services.auth_service import AuthService
 
 router = APIRouter(
@@ -23,3 +28,8 @@ def get_db():
 @router.post("/register", response_model=AuthUserResponse)
 def register(request: RegisterRequest, db: Session = Depends(get_db)):
     return AuthService.register(db, request)
+
+
+@router.post("/login", response_model=LoginResponse)
+def login(request: LoginRequest, db: Session = Depends(get_db)):
+    return AuthService.login(db, request)
