@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "@/layouts/MainLayout";
+import ProtectedRoute from "@/router/ProtectedRoute";
 
 import DashboardPage from "@/pages/Dashboard/DashboardPage";
 import ResumesPage from "@/pages/Resumes/ResumesPage";
@@ -18,13 +19,17 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        <Route element={<MainLayout />}>
-          <Route path="/" element={<DashboardPage />} />
-          <Route path="/resumes" element={<ResumesPage />} />
-          <Route path="/jobs" element={<JobsPage />} />
-          <Route path="/analysis" element={<AnalysisPage />} />
-          <Route path="/saved-jobs" element={<SavedJobsPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/resumes" element={<ResumesPage />} />
+            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/analysis" element={<AnalysisPage />} />
+            <Route path="/saved-jobs" element={<SavedJobsPage />} />
+          </Route>
         </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
