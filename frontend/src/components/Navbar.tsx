@@ -1,4 +1,9 @@
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+
 function Navbar() {
+  const { user, logout } = useAuth();
+
   return (
     <header className="mb-8 flex items-center justify-between border-b border-slate-800 pb-4">
       <div>
@@ -8,8 +13,17 @@ function Navbar() {
         </p>
       </div>
 
-      <div className="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300">
-        Frontend MVP
+      <div className="flex items-center gap-4">
+        {user && (
+          <div className="text-right">
+            <p className="text-sm font-medium text-white">{user.full_name}</p>
+            <p className="text-xs text-slate-400">{user.email}</p>
+          </div>
+        )}
+
+        <Button variant="outline" onClick={logout}>
+          Logout
+        </Button>
       </div>
     </header>
   );
