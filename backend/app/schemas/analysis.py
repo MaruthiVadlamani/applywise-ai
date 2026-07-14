@@ -2,7 +2,6 @@ from pydantic import BaseModel
 
 
 class AnalysisCreate(BaseModel):
-    user_id: int
     resume_id: int
     job_description_id: int
 

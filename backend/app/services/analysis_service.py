@@ -12,38 +12,48 @@ from app.schemas.analysis import AnalysisCreate
 class AnalysisService:
 
     @staticmethod
-    def create_analysis(db: Session, analysis_data: AnalysisCreate):
+    def create_analysis(
+        db: Session,
+        user_id: int,
+        analysis_data: AnalysisCreate,
+    ):
         resume = (
             db.query(Resume)
-            .filter(Resume.id == analysis_data.resume_id)
+            .filter(
+                Resume.id == analysis_data.resume_id,
+                Resume.user_id == user_id,
+            )
             .first()
         )
 
         if not resume:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Resume not found."
+                detail="Resume not found.",
             )
 
         job_description = (
             db.query(JobDescription)
-            .filter(JobDescription.id == analysis_data.job_description_id)
+            .filter(
+                JobDescription.id == analysis_data.job_description_id,
+                JobDescription.user_id == user_id,
+            )
             .first()
         )
 
         if not job_description:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Job description not found."
+                detail="Job description not found.",
             )
 
         ai_result = generate_resume_analysis(
             resume_text=resume.extracted_text,
-            job_description_text=job_description.description_text
+            job_description_text=job_description.description_text,
         )
 
         analysis = Analysis(
-            user_id=analysis_data.user_id,
+            user_id=user_id,
             resume_id=analysis_data.resume_id,
             job_description_id=analysis_data.job_description_id,
             match_score=ai_result["match_score"],
@@ -53,7 +63,7 @@ class AnalysisService:
             weaknesses=ai_result["weaknesses"],
             learning_roadmap=ai_result["learning_roadmap"],
             interview_questions=ai_result["interview_questions"],
-            cover_letter=ai_result["cover_letter"]
+            cover_letter=ai_result["cover_letter"],
         )
 
         return AnalysisRepository.create(db, analysis)
@@ -63,25 +73,41 @@ class AnalysisService:
         return AnalysisRepository.get_all_by_user(db, user_id)
 
     @staticmethod
-    def get_analysis_by_id(db: Session, analysis_id: int):
-        analysis = AnalysisRepository.get_by_id(db, analysis_id)
+    def get_analysis_by_id(
+        db: Session,
+        analysis_id: int,
+        user_id: int,
+    ):
+        analysis = AnalysisRepository.get_by_id_and_user(
+            db,
+            analysis_id,
+            user_id,
+        )
 
         if not analysis:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Analysis not found."
+                detail="Analysis not found.",
             )
 
         return analysis
 
     @staticmethod
-    def delete_analysis(db: Session, analysis_id: int):
-        analysis = AnalysisRepository.get_by_id(db, analysis_id)
+    def delete_analysis(
+        db: Session,
+        analysis_id: int,
+        user_id: int,
+    ):
+        analysis = AnalysisRepository.get_by_id_and_user(
+            db,
+            analysis_id,
+            user_id,
+        )
 
         if not analysis:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Analysis not found."
+                detail="Analysis not found.",
             )
 
         return AnalysisRepository.delete(db, analysis)

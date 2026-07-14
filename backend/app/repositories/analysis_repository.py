@@ -10,6 +10,7 @@ class AnalysisRepository:
         db.add(analysis)
         db.commit()
         db.refresh(analysis)
+
         return analysis
 
     @staticmethod
@@ -21,10 +22,17 @@ class AnalysisRepository:
         )
 
     @staticmethod
-    def get_by_id(db: Session, analysis_id: int):
+    def get_by_id_and_user(
+        db: Session,
+        analysis_id: int,
+        user_id: int,
+    ):
         return (
             db.query(Analysis)
-            .filter(Analysis.id == analysis_id)
+            .filter(
+                Analysis.id == analysis_id,
+                Analysis.user_id == user_id,
+            )
             .first()
         )
 
@@ -32,4 +40,5 @@ class AnalysisRepository:
     def delete(db: Session, analysis: Analysis):
         db.delete(analysis)
         db.commit()
+
         return analysis
