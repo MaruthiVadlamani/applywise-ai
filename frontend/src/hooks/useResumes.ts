@@ -22,6 +22,10 @@ export function useUploadResume() {
       queryClient.invalidateQueries({
         queryKey: ["resumes"],
       });
+
+      queryClient.invalidateQueries({
+        queryKey: ["dashboard"],
+      });
     },
   });
 }
@@ -34,6 +38,10 @@ export function useDeleteResume() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["resumes"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["dashboard"],
       });
     },
   });
