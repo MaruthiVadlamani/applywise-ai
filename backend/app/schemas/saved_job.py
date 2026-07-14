@@ -2,7 +2,6 @@ from pydantic import BaseModel
 
 
 class SavedJobCreate(BaseModel):
-    user_id: int
     company_name: str
     job_title: str
     job_url: str | None = None
