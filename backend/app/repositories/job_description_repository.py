@@ -7,9 +7,13 @@ from app.schemas.job_description import JobDescriptionCreate
 class JobDescriptionRepository:
 
     @staticmethod
-    def create(db: Session, job_description: JobDescriptionCreate):
+    def create(
+        db: Session,
+        user_id: int,
+        job_description: JobDescriptionCreate,
+    ):
         db_job_description = JobDescription(
-            user_id=job_description.user_id,
+            user_id=user_id,
             company_name=job_description.company_name,
             job_title=job_description.job_title,
             description_text=job_description.description_text,
