@@ -1,5 +1,6 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useRef, useState } from "react";
 import { FileText, Trash2, Upload } from "lucide-react";
+import { toast } from "sonner";
 
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import {
 
 function ResumesPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const {
     data: resumes = [],
@@ -31,12 +33,28 @@ function ResumesPage() {
       return;
     }
 
-    await uploadMutation.mutateAsync(selectedFile);
-    setSelectedFile(null);
+    try {
+      await uploadMutation.mutateAsync(selectedFile);
+
+      toast.success("Resume uploaded successfully.");
+
+      setSelectedFile(null);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    } catch {
+      toast.error("Resume upload failed.");
+    }
   }
 
-  function handleDelete(resumeId: number) {
-    deleteMutation.mutate(resumeId);
+  async function handleDelete(resumeId: number) {
+    try {
+      await deleteMutation.mutateAsync(resumeId);
+      toast.success("Resume deleted successfully.");
+    } catch {
+      toast.error("Failed to delete resume.");
+    }
   }
 
   return (
@@ -52,6 +70,7 @@ function ResumesPage() {
 
           <div>
             <h2 className="font-semibold text-white">Upload resume</h2>
+
             <p className="text-sm text-slate-400">
               Select a PDF resume to extract and store its text.
             </p>
@@ -60,6 +79,7 @@ function ResumesPage() {
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <input
+            ref={fileInputRef}
             type="file"
             accept="application/pdf"
             onChange={handleFileChange}
@@ -73,12 +93,6 @@ function ResumesPage() {
             {uploadMutation.isPending ? "Uploading..." : "Upload PDF"}
           </Button>
         </div>
-
-        {uploadMutation.isError && (
-          <p className="mt-3 text-sm text-red-400">
-            Resume upload failed. Please try again.
-          </p>
-        )}
       </section>
 
       <section>
@@ -97,7 +111,11 @@ function ResumesPage() {
         {!isLoading && !isError && resumes.length === 0 && (
           <div className="rounded-xl border border-dashed border-slate-700 p-10 text-center">
             <FileText className="mx-auto mb-3 h-10 w-10 text-slate-500" />
-            <p className="font-medium text-white">No resumes uploaded</p>
+
+            <p className="font-medium text-white">
+              No resumes uploaded
+            </p>
+
             <p className="mt-1 text-sm text-slate-400">
               Upload your first PDF resume to get started.
             </p>
@@ -116,7 +134,10 @@ function ResumesPage() {
                 </div>
 
                 <div>
-                  <p className="font-medium text-white">{resume.filename}</p>
+                  <p className="font-medium text-white">
+                    {resume.filename}
+                  </p>
+
                   <p className="text-sm text-slate-400">
                     Resume ID: {resume.id}
                   </p>
