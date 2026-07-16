@@ -1,17 +1,8 @@
 import { FormEvent, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Copy,
-  Lightbulb,
-  MessageSquareText,
-  Sparkles,
-  Target,
-  Trash2,
-} from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
-import DeleteConfirmationDialog from "@/components/DeleteConfirmationDialog";
+import AnalysisCard from "@/components/analysis/AnalysisCard";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import {
@@ -73,15 +64,6 @@ function AnalysisPage() {
       toast.success("Analysis deleted successfully.");
     } catch {
       toast.error("Failed to delete analysis.");
-    }
-  }
-
-  async function handleCopyCoverLetter(coverLetter: string) {
-    try {
-      await navigator.clipboard.writeText(coverLetter);
-      toast.success("Cover letter copied to clipboard.");
-    } catch {
-      toast.error("Failed to copy cover letter.");
     }
   }
 
@@ -222,233 +204,18 @@ function AnalysisPage() {
         </div>
       )}
 
-      <div className="space-y-8">
-        {analyses.map((analysis) => {
-          const matchScore = Math.min(
-            Math.max(analysis.match_score, 0),
-            100
-          );
-
-          const atsScore = Math.min(
-            Math.max(analysis.ats_score, 0),
-            100
-          );
-
-          return (
-            <article
+      {!isLoading && !isError && analyses.length > 0 && (
+        <div className="space-y-8">
+          {analyses.map((analysis) => (
+            <AnalysisCard
               key={analysis.id}
-              className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60"
-            >
-              <div className="flex flex-col gap-4 border-b border-slate-800 p-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="mb-2 flex items-center gap-3">
-                    <div className="rounded-xl bg-blue-600/15 p-3">
-                      <Sparkles className="h-5 w-5 text-blue-400" />
-                    </div>
-
-                    <div>
-                      <h2 className="text-lg font-semibold text-white">
-                        Analysis #{analysis.id}
-                      </h2>
-
-                      <p className="text-sm text-slate-400">
-                        Resume {analysis.resume_id} • Job{" "}
-                        {analysis.job_description_id}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <DeleteConfirmationDialog
-                  title="Delete AI analysis?"
-                  description={`This will permanently delete Analysis #${analysis.id}. Its scores, feedback, interview questions, and cover letter will be removed. This action cannot be undone.`}
-                  onConfirm={() => handleDelete(analysis.id)}
-                  trigger={
-                    <Button
-                      type="button"
-                      size="icon"
-                      className="bg-red-600 text-white hover:bg-red-700"
-                      disabled={deleteMutation.isPending}
-                      aria-label={`Delete analysis ${analysis.id}`}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  }
-                />
-              </div>
-
-              <div className="grid gap-6 p-6 lg:grid-cols-2">
-                <div className="rounded-2xl border border-emerald-900/40 bg-emerald-950/20 p-6">
-                  <div className="mb-6 flex items-start justify-between">
-                    <div>
-                      <p className="text-sm font-medium text-emerald-300">
-                        Match Score
-                      </p>
-
-                      <p className="mt-2 text-4xl font-bold text-white">
-                        {matchScore}%
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl bg-emerald-500/15 p-3">
-                      <Target className="h-6 w-6 text-emerald-400" />
-                    </div>
-                  </div>
-
-                  <div className="h-3 overflow-hidden rounded-full bg-slate-800">
-                    <div
-                      className="h-full rounded-full bg-emerald-500 transition-all duration-500"
-                      style={{ width: `${matchScore}%` }}
-                    />
-                  </div>
-
-                  <p className="mt-3 text-xs text-slate-400">
-                    Resume-to-job compatibility
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-blue-900/40 bg-blue-950/20 p-6">
-                  <div className="mb-6 flex items-start justify-between">
-                    <div>
-                      <p className="text-sm font-medium text-blue-300">
-                        ATS Score
-                      </p>
-
-                      <p className="mt-2 text-4xl font-bold text-white">
-                        {atsScore}%
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl bg-blue-500/15 p-3">
-                      <CheckCircle2 className="h-6 w-6 text-blue-400" />
-                    </div>
-                  </div>
-
-                  <div className="h-3 overflow-hidden rounded-full bg-slate-800">
-                    <div
-                      className="h-full rounded-full bg-blue-500 transition-all duration-500"
-                      style={{ width: `${atsScore}%` }}
-                    />
-                  </div>
-
-                  <p className="mt-3 text-xs text-slate-400">
-                    Applicant tracking readiness
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid gap-6 px-6 pb-6 xl:grid-cols-2">
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-6">
-                  <div className="mb-4 flex items-center gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-
-                    <h3 className="font-semibold text-white">
-                      Strengths
-                    </h3>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                    {analysis.strengths}
-                  </p>
-                </section>
-
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-6">
-                  <div className="mb-4 flex items-center gap-3">
-                    <AlertTriangle className="h-5 w-5 text-amber-400" />
-
-                    <h3 className="font-semibold text-white">
-                      Missing Skills
-                    </h3>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                    {analysis.missing_skills}
-                  </p>
-                </section>
-
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-6">
-                  <div className="mb-4 flex items-center gap-3">
-                    <AlertTriangle className="h-5 w-5 text-red-400" />
-
-                    <h3 className="font-semibold text-white">
-                      Weaknesses
-                    </h3>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                    {analysis.weaknesses}
-                  </p>
-                </section>
-
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-6">
-                  <div className="mb-4 flex items-center gap-3">
-                    <Lightbulb className="h-5 w-5 text-yellow-400" />
-
-                    <h3 className="font-semibold text-white">
-                      Learning Roadmap
-                    </h3>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                    {analysis.learning_roadmap}
-                  </p>
-                </section>
-              </div>
-
-              <div className="space-y-6 px-6 pb-6">
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-6">
-                  <div className="mb-4 flex items-center gap-3">
-                    <MessageSquareText className="h-5 w-5 text-purple-400" />
-
-                    <h3 className="font-semibold text-white">
-                      Interview Questions
-                    </h3>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                    {analysis.interview_questions}
-                  </p>
-                </section>
-
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-6">
-                  <div className="mb-4 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <FileTextIcon />
-
-                      <h3 className="font-semibold text-white">
-                        Cover Letter
-                      </h3>
-                    </div>
-
-                    <Button
-                      type="button"
-                      className="bg-slate-800 text-white hover:bg-slate-700"
-                      onClick={() =>
-                        handleCopyCoverLetter(analysis.cover_letter)
-                      }
-                    >
-                      <Copy className="mr-2 h-4 w-4" />
-                      Copy
-                    </Button>
-                  </div>
-
-                  <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                    {analysis.cover_letter}
-                  </p>
-                </section>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function FileTextIcon() {
-  return (
-    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800">
-      <MessageSquareText className="h-4 w-4 text-slate-300" />
+              analysis={analysis}
+              onDelete={handleDelete}
+              isDeleting={deleteMutation.isPending}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
