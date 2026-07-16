@@ -1,8 +1,9 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import {
   Briefcase,
   Building2,
   FileText,
+  Search,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -21,6 +22,7 @@ function JobsPage() {
   const [companyName, setCompanyName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [descriptionText, setDescriptionText] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const {
     data: jobs = [],
@@ -30,6 +32,26 @@ function JobsPage() {
 
   const createMutation = useCreateJobDescription();
   const deleteMutation = useDeleteJobDescription();
+
+  const filteredJobs = useMemo(() => {
+    const normalizedSearchTerm = searchTerm.trim().toLowerCase();
+
+    if (!normalizedSearchTerm) {
+      return jobs;
+    }
+
+    return jobs.filter((job) => {
+      const searchableContent = [
+        job.job_title,
+        job.company_name,
+        job.description_text,
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return searchableContent.includes(normalizedSearchTerm);
+    });
+  }, [jobs, searchTerm]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -148,14 +170,30 @@ function JobsPage() {
       </form>
 
       <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-semibold text-white">
-            Your job descriptions
-          </h2>
+        <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 className="text-xl font-semibold text-white">
+              Your job descriptions
+            </h2>
 
-          <p className="mt-1 text-sm text-slate-400">
-            Roles available for resume matching and AI analysis.
-          </p>
+            <p className="mt-1 text-sm text-slate-400">
+              Roles available for resume matching and AI analysis.
+            </p>
+          </div>
+
+          {jobs.length > 0 && (
+            <div className="relative w-full lg:max-w-sm">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+
+              <Input
+                type="search"
+                placeholder="Search jobs, companies, or skills..."
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                className="border-slate-700 bg-slate-950 pl-10 text-white placeholder:text-slate-500"
+              />
+            </div>
+          )}
         </div>
 
         {isLoading && (
@@ -197,8 +235,27 @@ function JobsPage() {
           </div>
         )}
 
+        {!isLoading &&
+          !isError &&
+          jobs.length > 0 &&
+          filteredJobs.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-12 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800">
+                <Search className="h-7 w-7 text-slate-400" />
+              </div>
+
+              <p className="text-lg font-semibold text-white">
+                No matching jobs found
+              </p>
+
+              <p className="mt-2 text-sm text-slate-400">
+                Try searching with a different job title, company, or skill.
+              </p>
+            </div>
+          )}
+
         <div className="space-y-5">
-          {jobs.map((job) => (
+          {filteredJobs.map((job) => (
             <article
               key={job.id}
               className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-slate-700"
