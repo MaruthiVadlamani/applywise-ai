@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import DeleteConfirmationDialog from "@/components/DeleteConfirmationDialog";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -227,16 +228,22 @@ function JobsPage() {
                   </div>
                 </div>
 
-                <Button
-                  type="button"
-                  size="icon"
-                  className="bg-red-600 text-white hover:bg-red-700"
-                  onClick={() => handleDelete(job.id)}
-                  disabled={deleteMutation.isPending}
-                  aria-label={`Delete ${job.job_title}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <DeleteConfirmationDialog
+                  title="Delete job description?"
+                  description={`This will permanently delete "${job.job_title}" at ${job.company_name}. This action cannot be undone.`}
+                  onConfirm={() => handleDelete(job.id)}
+                  trigger={
+                    <Button
+                      type="button"
+                      size="icon"
+                      className="bg-red-600 text-white hover:bg-red-700"
+                      disabled={deleteMutation.isPending}
+                      aria-label={`Delete ${job.job_title}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  }
+                />
               </div>
 
               <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950/50 p-4">

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import DeleteConfirmationDialog from "@/components/DeleteConfirmationDialog";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import {
@@ -258,16 +259,22 @@ function AnalysisPage() {
                   </div>
                 </div>
 
-                <Button
-                  type="button"
-                  size="icon"
-                  className="bg-red-600 text-white hover:bg-red-700"
-                  onClick={() => handleDelete(analysis.id)}
-                  disabled={deleteMutation.isPending}
-                  aria-label={`Delete analysis ${analysis.id}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <DeleteConfirmationDialog
+                  title="Delete AI analysis?"
+                  description={`This will permanently delete Analysis #${analysis.id}. Its scores, feedback, interview questions, and cover letter will be removed. This action cannot be undone.`}
+                  onConfirm={() => handleDelete(analysis.id)}
+                  trigger={
+                    <Button
+                      type="button"
+                      size="icon"
+                      className="bg-red-600 text-white hover:bg-red-700"
+                      disabled={deleteMutation.isPending}
+                      aria-label={`Delete analysis ${analysis.id}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  }
+                />
               </div>
 
               <div className="grid gap-6 p-6 lg:grid-cols-2">
