@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import DeleteConfirmationDialog from "@/components/DeleteConfirmationDialog";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import {
@@ -204,16 +205,22 @@ function ResumesPage() {
                 </div>
               </div>
 
-              <Button
-                type="button"
-                size="icon"
-                className="bg-red-600 text-white hover:bg-red-700"
-                onClick={() => handleDelete(resume.id)}
-                disabled={deleteMutation.isPending}
-                aria-label={`Delete ${resume.filename}`}
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
+              <DeleteConfirmationDialog
+                title="Delete resume?"
+                description={`This will permanently delete "${resume.filename}". This action cannot be undone.`}
+                onConfirm={() => handleDelete(resume.id)}
+                trigger={
+                  <Button
+                    type="button"
+                    size="icon"
+                    className="bg-red-600 text-white hover:bg-red-700"
+                    disabled={deleteMutation.isPending}
+                    aria-label={`Delete ${resume.filename}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                }
+              />
             </article>
           ))}
         </div>
