@@ -1,7 +1,13 @@
-import { ChangeEvent, useRef, useState } from "react";
+import {
+  ChangeEvent,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   FileCheck2,
   FileText,
+  Search,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -10,6 +16,7 @@ import { toast } from "sonner";
 import DeleteConfirmationDialog from "@/components/DeleteConfirmationDialog";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   useDeleteResume,
   useResumes,
@@ -18,6 +25,7 @@ import {
 
 function ResumesPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const {
@@ -28,6 +36,20 @@ function ResumesPage() {
 
   const uploadMutation = useUploadResume();
   const deleteMutation = useDeleteResume();
+
+  const filteredResumes = useMemo(() => {
+    const normalizedSearchTerm = searchTerm.trim().toLowerCase();
+
+    if (!normalizedSearchTerm) {
+      return resumes;
+    }
+
+    return resumes.filter((resume) =>
+      resume.filename
+        .toLowerCase()
+        .includes(normalizedSearchTerm)
+    );
+  }, [resumes, searchTerm]);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;
@@ -128,14 +150,30 @@ function ResumesPage() {
       </section>
 
       <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-semibold text-white">
-            Your resumes
-          </h2>
+        <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 className="text-xl font-semibold text-white">
+              Your resumes
+            </h2>
 
-          <p className="mt-1 text-sm text-slate-400">
-            Files available for AI comparison and ATS analysis.
-          </p>
+            <p className="mt-1 text-sm text-slate-400">
+              Files available for AI comparison and ATS analysis.
+            </p>
+          </div>
+
+          {resumes.length > 0 && (
+            <div className="relative w-full lg:max-w-sm">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+
+              <Input
+                type="search"
+                placeholder="Search resumes by filename..."
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                className="border-slate-700 bg-slate-950 pl-10 text-white placeholder:text-slate-500"
+              />
+            </div>
+          )}
         </div>
 
         {isLoading && (
@@ -177,8 +215,27 @@ function ResumesPage() {
           </div>
         )}
 
+        {!isLoading &&
+          !isError &&
+          resumes.length > 0 &&
+          filteredResumes.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-12 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800">
+                <Search className="h-7 w-7 text-slate-400" />
+              </div>
+
+              <p className="text-lg font-semibold text-white">
+                No matching resumes found
+              </p>
+
+              <p className="mt-2 text-sm text-slate-400">
+                Try searching with a different filename.
+              </p>
+            </div>
+          )}
+
         <div className="space-y-4">
-          {resumes.map((resume) => (
+          {filteredResumes.map((resume) => (
             <article
               key={resume.id}
               className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-slate-700 sm:flex-row sm:items-center sm:justify-between"
