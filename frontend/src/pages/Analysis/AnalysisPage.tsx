@@ -1,10 +1,11 @@
-import { FormEvent, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { FormEvent, useMemo, useState } from "react";
+import { Search, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
 import AnalysisCard from "@/components/analysis/AnalysisCard";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -23,6 +24,7 @@ import { useResumes } from "@/hooks/useResumes";
 function AnalysisPage() {
   const [resumeId, setResumeId] = useState("");
   const [jobDescriptionId, setJobDescriptionId] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const {
     data: analyses = [],
@@ -35,6 +37,37 @@ function AnalysisPage() {
 
   const createMutation = useCreateAnalysis();
   const deleteMutation = useDeleteAnalysis();
+
+  const filteredAnalyses = useMemo(() => {
+    const normalizedSearchTerm = searchTerm.trim().toLowerCase();
+
+    if (!normalizedSearchTerm) {
+      return analyses;
+    }
+
+    return analyses.filter((analysis) => {
+      const resume = resumes.find(
+        (item) => item.id === analysis.resume_id
+      );
+
+      const job = jobs.find(
+        (item) => item.id === analysis.job_description_id
+      );
+
+      const searchableValues = [
+        String(analysis.id),
+        `analysis ${analysis.id}`,
+        `analysis #${analysis.id}`,
+        resume?.filename ?? "",
+        job?.job_title ?? "",
+        job?.company_name ?? "",
+      ];
+
+      return searchableValues.some((value) =>
+        value.toLowerCase().includes(normalizedSearchTerm)
+      );
+    });
+  }, [analyses, jobs, resumes, searchTerm]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -164,6 +197,30 @@ function AnalysisPage() {
         </Button>
       </form>
 
+      {!isLoading && !isError && analyses.length > 0 && (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+
+            <Input
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search by resume, job, company, or analysis ID..."
+              aria-label="Search analyses"
+              className="border-slate-700 bg-slate-950 pl-10 text-white placeholder:text-slate-500"
+            />
+          </div>
+
+          {searchTerm.trim() && (
+            <p className="mt-3 text-sm text-slate-400">
+              {filteredAnalyses.length}{" "}
+              {filteredAnalyses.length === 1 ? "result" : "results"} found
+            </p>
+          )}
+        </div>
+      )}
+
       {isLoading && (
         <div className="space-y-6">
           {Array.from({ length: 2 }).map((_, index) => (
@@ -204,9 +261,26 @@ function AnalysisPage() {
         </div>
       )}
 
-      {!isLoading && !isError && analyses.length > 0 && (
+      {!isLoading &&
+        !isError &&
+        analyses.length > 0 &&
+        filteredAnalyses.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-12 text-center">
+            <Search className="mx-auto h-8 w-8 text-slate-500" />
+
+            <p className="mt-4 text-lg font-semibold text-white">
+              No matching analyses
+            </p>
+
+            <p className="mt-2 text-sm text-slate-400">
+              Try searching with another resume, job, company, or analysis ID.
+            </p>
+          </div>
+        )}
+
+      {!isLoading && !isError && filteredAnalyses.length > 0 && (
         <div className="space-y-8">
-          {analyses.map((analysis) => (
+          {filteredAnalyses.map((analysis) => (
             <AnalysisCard
               key={analysis.id}
               analysis={analysis}
