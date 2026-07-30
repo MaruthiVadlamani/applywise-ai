@@ -18,12 +18,18 @@ import type { Analysis } from "@/services/analysis";
 
 interface AnalysisCardProps {
   analysis: Analysis;
+  resumeName: string;
+  jobTitle: string;
+  companyName: string;
   onDelete: (analysisId: number) => Promise<void>;
   isDeleting: boolean;
 }
 
 function AnalysisCard({
   analysis,
+  resumeName,
+  jobTitle,
+  companyName,
   onDelete,
   isDeleting,
 }: AnalysisCardProps) {
@@ -49,9 +55,14 @@ function AnalysisCard({
               Analysis #{analysis.id}
             </h2>
 
-            <p className="text-sm text-slate-400">
-              Resume {analysis.resume_id} • Job{" "}
-              {analysis.job_description_id}
+            <p className="mt-1 text-sm text-slate-400">
+              {resumeName}
+            </p>
+
+            <p className="mt-1 text-sm text-slate-300">
+              {jobTitle}{" "}
+              <span className="text-slate-500">at</span>{" "}
+              {companyName}
             </p>
           </div>
         </div>
