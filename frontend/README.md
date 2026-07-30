@@ -158,3 +158,131 @@ View:
 ![Saved Jobs](assets/screenshots/saved-jobs.png)
 
 ---
+
+
+---
+
+# 🏗️ Project Architecture
+
+```text
+                    +----------------------+
+                    |      React App       |
+                    | (TypeScript + Vite)  |
+                    +----------+-----------+
+                               |
+                               | REST API
+                               |
+                    +----------v-----------+
+                    |      FastAPI         |
+                    |  Authentication API  |
+                    | Resume Analysis API  |
+                    +----------+-----------+
+                               |
+                    SQLAlchemy ORM
+                               |
+                    +----------v-----------+
+                    |    PostgreSQL DB     |
+                    +----------+-----------+
+                               |
+                               |
+                    +----------v-----------+
+                    |     OpenRouter AI    |
+                    +----------------------+
+```
+
+The frontend communicates with a FastAPI backend through REST APIs. The backend handles authentication, business logic, AI requests, and database operations. SQLAlchemy is used as the ORM for PostgreSQL, while OpenRouter powers the AI analysis features.
+
+---
+
+
+
+# 📂 Project Structure
+
+```text
+applywise-ai/
+│
+├── backend/
+│   ├── app/
+│   ├── alembic/
+│   ├── requirements.txt
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── assets/
+│   └── screenshots/
+│
+├── docs/
+│
+└── README.md
+```
+
+---
+
+
+
+# ⚙️ Getting Started
+
+## Clone the repository
+
+```bash
+git clone https://github.com/MaruthiVadlamani/applywise-ai.git
+cd applywise-ai
+```
+
+## Backend
+
+```bash
+cd backend
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+uvicorn app.main:app --reload
+```
+
+## Frontend
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+---
+
+
+# 🚀 Future Improvements
+
+- Deploy frontend to Vercel
+- Deploy backend to Railway
+- Export AI analysis as PDF
+- Dark/Light theme toggle
+- AI interview simulator
+- Resume version history
+- Analytics dashboard improvements
+- Multi-language support
+
+---
+
+# 👨‍💻 Author
+
+**Sai Srinivasa Maruthi Vadlamani**
+
+- GitHub: https://github.com/MaruthiVadlamani
+
+If you found this project interesting, feel free to ⭐ the repository.
+
+---
+
+
