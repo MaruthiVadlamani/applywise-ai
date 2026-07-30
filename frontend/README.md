@@ -1,32 +1,160 @@
-# React + TypeScript + Vite
+# 🚀 ApplyWise AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<p align="center">
+  <strong>An AI-powered resume analysis platform that helps job seekers evaluate resumes, compare them against job descriptions, identify missing skills, improve ATS compatibility, and generate personalized interview preparation.</strong>
+</p>
 
-Currently, two official plugins are available:
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB?style=for-the-badge&logo=react" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi" />
+  <img src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=for-the-badge&logo=postgresql" />
+  <img src="https://img.shields.io/badge/AI-OpenRouter-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Auth-JWT-success?style=for-the-badge" />
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+# 📖 Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+ApplyWise AI is a full-stack web application designed to streamline the job application process.
 
-## Expanding the Oxlint configuration
+Instead of manually comparing resumes with job descriptions, users can upload their resume, add a job description, and receive AI-powered feedback including:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- Resume Match Score
+- ATS Compatibility Score
+- Strengths
+- Weaknesses
+- Missing Skills
+- Learning Roadmap
+- Interview Questions
+- AI-Generated Cover Letter
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+The project was built to demonstrate production-style full-stack software engineering using React, FastAPI, PostgreSQL, JWT authentication, and AI integration.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+# ✨ Features
+
+### 🔐 Authentication
+
+- Secure JWT Authentication
+- Protected API routes
+- User-specific data isolation
+
+### 📄 Resume Management
+
+- Upload PDF resumes
+- Store extracted resume content
+- Search resumes
+- Delete resumes
+
+### 💼 Job Descriptions
+
+- Create and manage job descriptions
+- Search by company or job title
+- Delete job descriptions
+
+### 🤖 AI Resume Analysis
+
+Generate AI-powered analysis including:
+
+- Resume Match Score
+- ATS Score
+- Strengths
+- Weaknesses
+- Missing Skills
+- Learning Roadmap
+- Interview Questions
+- Personalized Cover Letter
+
+### 📌 Saved Jobs
+
+- Save jobs for future applications
+- Add notes and job links
+- Search saved jobs
+- Delete saved jobs
+
+### 📊 Dashboard
+
+View:
+
+- Total resumes
+- Job descriptions
+- AI analyses
+- Saved jobs
+- Average Match Score
+- Average ATS Score
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- React Query
+- Axios
+
+## Backend
+
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- Alembic
+- JWT Authentication
+- OpenRouter API
+
+## Development Tools
+
+- Git
+- GitHub
+- Postman
+- VS Code
+
+---
+
+# 📸 Application Screenshots
+
+## Dashboard
+
+> Modern analytics dashboard showing application statistics and AI insights.
+
+![Dashboard](assets/screenshots/dashboard.png)
+
+---
+
+## Resume Management
+
+> Upload, organize, search, and manage resumes.
+
+![Resumes](assets/screenshots/resumes.png)
+
+---
+
+## Job Descriptions
+
+> Store and manage job descriptions for AI comparison.
+
+![Jobs](assets/screenshots/jobs.png)
+
+---
+
+## AI Analysis
+
+> Generate detailed AI-powered resume evaluations.
+
+![AI Analysis](assets/screenshots/analysis.png)
+
+---
+
+## Saved Jobs
+
+> Keep track of interesting opportunities.
+
+![Saved Jobs](assets/screenshots/saved-jobs.png)
+
+---
