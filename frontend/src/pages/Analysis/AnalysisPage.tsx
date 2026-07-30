@@ -280,14 +280,32 @@ function AnalysisPage() {
 
       {!isLoading && !isError && filteredAnalyses.length > 0 && (
         <div className="space-y-8">
-          {filteredAnalyses.map((analysis) => (
-            <AnalysisCard
-              key={analysis.id}
-              analysis={analysis}
-              onDelete={handleDelete}
-              isDeleting={deleteMutation.isPending}
-            />
-          ))}
+          {filteredAnalyses.map((analysis) => {
+            const resume = resumes.find(
+              (item) => item.id === analysis.resume_id
+            );
+
+            const job = jobs.find(
+              (item) => item.id === analysis.job_description_id
+            );
+
+            return (
+              <AnalysisCard
+                key={analysis.id}
+                analysis={analysis}
+                resumeName={
+                  resume?.filename ?? `Resume #${analysis.resume_id}`
+                }
+                jobTitle={
+                  job?.job_title ??
+                  `Job Description #${analysis.job_description_id}`
+                }
+                companyName={job?.company_name ?? "Unknown company"}
+                onDelete={handleDelete}
+                isDeleting={deleteMutation.isPending}
+              />
+            );
+          })}
         </div>
       )}
     </div>
