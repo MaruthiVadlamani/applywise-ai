@@ -21,6 +21,7 @@ class ResumeService:
 
         for page in reader.pages:
             page_text = page.extract_text()
+
             if page_text:
                 text += page_text + "\n"
 
@@ -28,29 +29,41 @@ class ResumeService:
 
     @staticmethod
     def save_resume(db, user_id: int, file: UploadFile):
-        if not file.filename.lower().endswith(".pdf"):
+        if not file.filename or not file.filename.lower().endswith(".pdf"):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Only PDF resumes are supported right now."
+                detail="Only PDF resumes are supported right now.",
             )
 
-        file_extension = file.filename.split(".")[-1].lower()
+        os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+        file_extension = file.filename.rsplit(".", 1)[-1].lower()
         unique_file_name = f"{uuid4()}.{file_extension}"
         file_path = os.path.join(UPLOAD_DIR, unique_file_name)
 
-        with open(file_path, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
+        try:
+            with open(file_path, "wb") as buffer:
+                shutil.copyfileobj(file.file, buffer)
 
-        extracted_text = ResumeService.extract_text_from_pdf(file_path)
+            extracted_text = ResumeService.extract_text_from_pdf(file_path)
 
-        resume = Resume(
-            user_id=user_id,
-            file_name=file.filename,
-            file_path=file_path,
-            extracted_text=extracted_text
-        )
+            resume = Resume(
+                user_id=user_id,
+                file_name=file.filename,
+                file_path=file_path,
+                extracted_text=extracted_text,
+            )
 
-        return ResumeRepository.create(db, resume)
+            return ResumeRepository.create(db, resume)
+
+        except Exception:
+            if os.path.exists(file_path):
+                os.remove(file_path)
+
+            raise
+
+        finally:
+            file.file.close()
 
     @staticmethod
     def get_user_resumes(db, user_id: int):
@@ -63,7 +76,7 @@ class ResumeService:
         if not resume:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Resume not found."
+                detail="Resume not found.",
             )
 
         return resume
@@ -75,10 +88,10 @@ class ResumeService:
         if not resume:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Resume not found."
+                detail="Resume not found.",
             )
 
-        if os.path.exists(resume.file_path):
+        if resume.file_path and os.path.exists(resume.file_path):
             os.remove(resume.file_path)
 
         return ResumeRepository.delete(db, resume)
