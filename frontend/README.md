@@ -1,7 +1,11 @@
 # 🚀 ApplyWise AI
 
 <p align="center">
-  <strong>An AI-powered resume analysis platform that helps job seekers evaluate resumes, compare them against job descriptions, identify missing skills, improve ATS compatibility, and generate personalized interview preparation.</strong>
+  <strong>
+    An AI-powered resume analysis platform that helps job seekers evaluate resumes,
+    compare them against job descriptions, improve ATS compatibility,
+    identify missing skills, and prepare for interviews.
+  </strong>
 </p>
 
 <p align="center">
@@ -12,76 +16,100 @@
   <img src="https://img.shields.io/badge/Auth-JWT-success?style=for-the-badge" />
 </p>
 
+<p align="center">
+  <a href="https://applywise-ai-rust.vercel.app">
+    <strong>🚀 Live Demo</strong>
+  </a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://applywise-ai-45ev.onrender.com/docs">
+    <strong>📚 API Documentation</strong>
+  </a>
+</p>
+
 ---
 
 # 📖 Overview
 
-ApplyWise AI is a full-stack web application designed to streamline the job application process.
+ApplyWise AI is a production-style full-stack web application that helps job seekers prepare stronger applications using AI.
 
-Instead of manually comparing resumes with job descriptions, users can upload their resume, add a job description, and receive AI-powered feedback including:
+Instead of manually comparing resumes against job descriptions, users can upload a resume, store job descriptions, and instantly receive AI-powered feedback including:
 
 - Resume Match Score
 - ATS Compatibility Score
 - Strengths
 - Weaknesses
 - Missing Skills
-- Learning Roadmap
+- Personalized Learning Roadmap
 - Interview Questions
 - AI-Generated Cover Letter
 
-The project was built to demonstrate production-style full-stack software engineering using React, FastAPI, PostgreSQL, JWT authentication, and AI integration.
+The project demonstrates production-ready software engineering using **React, TypeScript, FastAPI, PostgreSQL, JWT Authentication, and OpenRouter AI**.
 
 ---
 
 # ✨ Features
 
-### 🔐 Authentication
+## 🔐 Authentication
 
 - Secure JWT Authentication
 - Protected API routes
 - User-specific data isolation
+- Persistent login sessions
 
-### 📄 Resume Management
+---
+
+## 📄 Resume Management
 
 - Upload PDF resumes
-- Store extracted resume content
-- Search resumes
-- Delete resumes
+- Automatic PDF text extraction
+- Resume search
+- Resume deletion
+- Resume storage
 
-### 💼 Job Descriptions
+---
 
-- Create and manage job descriptions
-- Search by company or job title
+## 💼 Job Descriptions
+
+- Create job descriptions
+- Search by company or title
+- Store multiple roles
 - Delete job descriptions
 
-### 🤖 AI Resume Analysis
+---
+
+## 🤖 AI Resume Analysis
 
 Generate AI-powered analysis including:
 
 - Resume Match Score
-- ATS Score
+- ATS Compatibility Score
 - Strengths
 - Weaknesses
 - Missing Skills
-- Learning Roadmap
+- Personalized Learning Roadmap
 - Interview Questions
-- Personalized Cover Letter
+- AI Cover Letter
 
-### 📌 Saved Jobs
+---
 
-- Save jobs for future applications
-- Add notes and job links
+## 📌 Saved Jobs
+
+- Save opportunities
+- Store job links
+- Add notes
+- Track locations
 - Search saved jobs
-- Delete saved jobs
 
-### 📊 Dashboard
+---
+
+## 📊 Dashboard
 
 View:
 
-- Total resumes
-- Job descriptions
-- AI analyses
-- Saved jobs
+- Total Resumes
+- Job Descriptions
+- AI Analyses
+- Saved Jobs
 - Average Match Score
 - Average ATS Score
 
@@ -96,24 +124,67 @@ View:
 - Vite
 - Tailwind CSS
 - shadcn/ui
-- React Query
+- TanStack Query
+- React Router
 - Axios
+
+---
 
 ## Backend
 
 - FastAPI
 - SQLAlchemy
-- PostgreSQL
 - Alembic
+- PostgreSQL
 - JWT Authentication
+- Pydantic
 - OpenRouter API
+
+---
+
+## Database
+
+- PostgreSQL
+- Neon
+
+---
+
+## Deployment
+
+- Vercel
+- Render
+
+---
 
 ## Development Tools
 
 - Git
 - GitHub
-- Postman
 - VS Code
+- Postman
+
+---
+
+# 🌐 Live Deployment
+
+| Service | Platform |
+|----------|----------|
+| Frontend | Vercel |
+| Backend API | Render |
+| Database | Neon PostgreSQL |
+| AI Provider | OpenRouter |
+
+### 🌍 Live Application
+
+https://applywise-ai-rust.vercel.app
+
+### ⚡ Backend API
+
+https://applywise-ai-45ev.onrender.com
+
+### 📚 Swagger API Docs
+
+https://applywise-ai-45ev.onrender.com/docs
 
 ---
 
@@ -121,7 +192,7 @@ View:
 
 ## Dashboard
 
-> Modern analytics dashboard showing application statistics and AI insights.
+> View application statistics and AI insights.
 
 ![Dashboard](assets/screenshots/dashboard.png)
 
@@ -137,7 +208,7 @@ View:
 
 ## Job Descriptions
 
-> Store and manage job descriptions for AI comparison.
+> Store and manage target job descriptions.
 
 ![Jobs](assets/screenshots/jobs.png)
 
@@ -147,22 +218,19 @@ View:
 
 > Generate detailed AI-powered resume evaluations.
 
-![AI Analysis](assets/screenshots/analysis.png)
+![Analysis](assets/screenshots/analysis.png)
 
 ---
 
 ## Saved Jobs
 
-> Keep track of interesting opportunities.
+> Organize future job opportunities.
 
 ![Saved Jobs](assets/screenshots/saved-jobs.png)
 
 ---
 
-
----
-
-# 🏗️ Project Architecture
+# 🏗 Project Architecture
 
 ```text
                     +----------------------+
@@ -174,115 +242,18 @@ View:
                                |
                     +----------v-----------+
                     |      FastAPI         |
-                    |  Authentication API  |
+                    | Authentication API   |
                     | Resume Analysis API  |
                     +----------+-----------+
                                |
-                    SQLAlchemy ORM
+                        SQLAlchemy ORM
                                |
                     +----------v-----------+
                     |    PostgreSQL DB     |
+                    |       (Neon)         |
                     +----------+-----------+
                                |
                                |
                     +----------v-----------+
-                    |     OpenRouter AI    |
+                    |    OpenRouter AI     |
                     +----------------------+
-```
-
-The frontend communicates with a FastAPI backend through REST APIs. The backend handles authentication, business logic, AI requests, and database operations. SQLAlchemy is used as the ORM for PostgreSQL, while OpenRouter powers the AI analysis features.
-
----
-
-
-
-# 📂 Project Structure
-
-```text
-applywise-ai/
-│
-├── backend/
-│   ├── app/
-│   ├── alembic/
-│   ├── requirements.txt
-│   └── ...
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── ...
-│
-├── assets/
-│   └── screenshots/
-│
-├── docs/
-│
-└── README.md
-```
-
----
-
-
-
-# ⚙️ Getting Started
-
-## Clone the repository
-
-```bash
-git clone https://github.com/MaruthiVadlamani/applywise-ai.git
-cd applywise-ai
-```
-
-## Backend
-
-```bash
-cd backend
-
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-pip install -r requirements.txt
-
-uvicorn app.main:app --reload
-```
-
-## Frontend
-
-```bash
-cd frontend
-
-npm install
-
-npm run dev
-```
-
----
-
-
-# 🚀 Future Improvements
-
-- Deploy frontend to Vercel
-- Deploy backend to Railway
-- Export AI analysis as PDF
-- Dark/Light theme toggle
-- AI interview simulator
-- Resume version history
-- Analytics dashboard improvements
-- Multi-language support
-
----
-
-# 👨‍💻 Author
-
-**Sai Srinivasa Maruthi Vadlamani**
-
-- GitHub: https://github.com/MaruthiVadlamani
-
-If you found this project interesting, feel free to ⭐ the repository.
-
----
-
-
