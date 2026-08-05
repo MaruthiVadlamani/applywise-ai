@@ -1,4 +1,3 @@
-import { NavLink } from "react-router-dom";
 import {
   BarChart3,
   BookmarkCheck,
@@ -6,30 +5,39 @@ import {
   FileText,
   Sparkles,
 } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const navItems = [
   { label: "Dashboard", path: "/", icon: BarChart3 },
   { label: "Resumes", path: "/resumes", icon: FileText },
   { label: "Jobs", path: "/jobs", icon: Briefcase },
   { label: "AI Analysis", path: "/analysis", icon: Sparkles },
-  { label: "Saved Jobs", path: "/saved-jobs", icon: BookmarkCheck },
+  {
+    label: "Saved Jobs",
+    path: "/saved-jobs",
+    icon: BookmarkCheck,
+  },
 ];
 
 function AppSidebar() {
   return (
-    <aside className="hidden min-h-screen w-72 shrink-0 border-r border-slate-800 bg-slate-950 px-4 py-6 md:flex md:flex-col">
-      <div className="mb-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600">
-          <Sparkles className="h-5 w-5 text-white" />
+    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-slate-800 bg-slate-950 px-4 py-5 md:flex">
+      <div className="mb-8 overflow-hidden rounded-2xl border border-blue-900/40 bg-gradient-to-br from-blue-950/50 via-slate-900 to-slate-950 p-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-lg shadow-blue-950/40">
+            <Sparkles className="h-5 w-5 text-white" />
+          </div>
+
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-bold text-white">
+              ApplyWise AI
+            </h1>
+
+            <p className="truncate text-xs text-slate-400">
+              Resume intelligence platform
+            </p>
+          </div>
         </div>
-
-        <h1 className="text-xl font-bold text-white">
-          ApplyWise AI
-        </h1>
-
-        <p className="mt-1 text-sm leading-5 text-slate-400">
-          Resume intelligence platform
-        </p>
       </div>
 
       <div className="mb-3 px-3">
@@ -49,10 +57,10 @@ function AppSidebar() {
               end={item.path === "/"}
               className={({ isActive }) =>
                 [
-                  "group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200",
+                  "group flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-medium transition-all duration-200",
                   isActive
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-950/30"
-                    : "text-slate-400 hover:bg-slate-900 hover:text-white",
+                    ? "border-blue-500/30 bg-blue-600 text-white shadow-lg shadow-blue-950/30"
+                    : "border-transparent text-slate-400 hover:border-slate-800 hover:bg-slate-900 hover:text-white",
                 ].join(" ")
               }
             >
@@ -60,18 +68,16 @@ function AppSidebar() {
                 <>
                   <div
                     className={[
-                      "flex h-9 w-9 items-center justify-center rounded-lg transition",
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition",
                       isActive
-                        ? "bg-white/15"
-                        : "bg-slate-900 text-slate-400 group-hover:bg-slate-800 group-hover:text-white",
+                        ? "bg-white/15 text-white"
+                        : "bg-slate-900 text-slate-500 group-hover:bg-slate-800 group-hover:text-white",
                     ].join(" ")}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
 
-                  <span className="flex-1">
-                    {item.label}
-                  </span>
+                  <span className="flex-1">{item.label}</span>
 
                   <span
                     className={[
@@ -88,13 +94,18 @@ function AppSidebar() {
         })}
       </nav>
 
-      <div className="mt-auto rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p className="text-sm font-medium text-white">
-          Application workspace
-        </p>
+      <div className="mt-auto rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+        <div className="mb-3 flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-blue-400" />
 
-        <p className="mt-1 text-xs leading-5 text-slate-400">
-          Upload resumes, compare roles, and improve your job applications.
+          <p className="text-sm font-medium text-white">
+            Application workspace
+          </p>
+        </div>
+
+        <p className="text-xs leading-5 text-slate-400">
+          Upload resumes, compare roles, and improve your job applications
+          with AI-powered insights.
         </p>
       </div>
     </aside>
